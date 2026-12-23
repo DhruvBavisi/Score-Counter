@@ -15,7 +15,7 @@
 
 
 /* Game Score Tracker Design System */
-/* Casino Emerald Theme */
+/* Luxury Midnight Blue & Spotlight Theme */
 
 @layer utilities {
   @media (max-width: 640px) {
@@ -109,55 +109,61 @@
   }
 
   .dark {
-    --background: 160 36% 5%; /* #08110E Deep Forest */
-    --foreground: 150 20% 96%;
+    --background: 224 67% 5%; /* #040814 Deep Midnight Blue */
+    --foreground: 214 32% 96%; /* Soft Pearl White */
 
-    --card: 159 30% 9%; /* #101E19 Felt Surface */
-    --card-foreground: 150 20% 96%;
+    --card: 223 55% 10%; /* #0B142B Royal Velvet Navy */
+    --card-foreground: 214 32% 96%;
 
-    --popover: 159 30% 8%;
-    --popover-foreground: 150 20% 96%;
+    --popover: 223 58% 9%;
+    --popover-foreground: 214 32% 96%;
 
-    --primary: 160 84% 39%; /* #10B981 Emerald 500 */
-    --primary-foreground: 160 36% 5%;
-    --primary-glow: 158 64% 52%; /* #34D399 Emerald 400 */
+    --primary: 214 95% 68%; /* Luminous Ice Sapphire */
+    --primary-foreground: 224 67% 6%;
+    --primary-glow: 213 94% 78%;
 
-    --secondary: 159 26% 14%; /* Elevated Felt */
-    --secondary-foreground: 150 20% 96%;
+    --secondary: 222 42% 15%; /* Elevated Midnight Slate */
+    --secondary-foreground: 214 32% 96%;
 
-    --muted: 159 24% 14%;
-    --muted-foreground: 156 14% 62%;
+    --muted: 222 38% 14%;
+    --muted-foreground: 217 20% 66%;
 
-    --accent: 38 92% 50%; /* #F59E0B Amber Gold */
-    --accent-foreground: 160 36% 5%;
+    --accent: 40 72% 66%; /* Champagne Gold */
+    --accent-foreground: 224 67% 6%;
 
-    --destructive: 0 72% 45%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
 
-    --success: 158 64% 45%;
-    --success-foreground: 160 36% 5%;
+    --success: 199 89% 58%;
+    --success-foreground: 224 67% 6%;
 
-    --border: 159 25% 18%;
-    --input: 159 25% 18%;
-    --ring: 160 84% 39%;
+    --border: 221 36% 21%;
+    --input: 221 36% 21%;
+    --ring: 214 95% 68%;
 
-    --glass-bg: 159 30% 9% / 0.78;
-    --glass-border: 159 28% 22% / 0.55;
-    --glow-primary: 160 84% 39%;
+    --glass-bg: 223 52% 10% / 0.72;
+    --glass-border: 214 50% 80% / 0.14;
+    --glow-primary: 214 95% 70%;
+    --glow-accent: 40 72% 66%;
+    --glow-winner: 40 72% 66%;
 
-    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.35);
-    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.45);
-    --shadow-lg: 0 16px 48px -12px hsl(0 0% 0% / 0.55);
-    --shadow-glow: 0 0 40px -5px hsl(var(--glow-primary) / 0.38);
+    --gradient-primary: linear-gradient(135deg, hsl(214 95% 72%), hsl(224 85% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(42 82% 72%), hsl(35 65% 54%));
+    --gradient-dark-card: linear-gradient(145deg, hsl(223 50% 13% / 0.92), hsl(224 65% 6% / 0.85));
 
-    --sidebar-background: 159 30% 7%;
-    --sidebar-foreground: 150 20% 92%;
-    --sidebar-primary: 160 84% 39%;
-    --sidebar-primary-foreground: 160 36% 5%;
-    --sidebar-accent: 159 26% 14%;
-    --sidebar-accent-foreground: 150 20% 96%;
-    --sidebar-border: 159 25% 18%;
-    --sidebar-ring: 160 84% 39%;
+    --shadow-sm: 0 2px 10px -2px hsl(224 80% 2% / 0.45);
+    --shadow-md: 0 12px 30px -10px hsl(224 80% 2% / 0.55);
+    --shadow-lg: 0 22px 60px -16px hsl(224 80% 2% / 0.7);
+    --shadow-glow: 0 0 42px -8px hsl(214 95% 72% / 0.38);
+
+    --sidebar-background: 224 62% 7%;
+    --sidebar-foreground: 214 32% 92%;
+    --sidebar-primary: 214 95% 68%;
+    --sidebar-primary-foreground: 224 67% 6%;
+    --sidebar-accent: 222 42% 15%;
+    --sidebar-accent-foreground: 214 32% 96%;
+    --sidebar-border: 221 36% 21%;
+    --sidebar-ring: 214 95% 68%;
   }
 }
 
@@ -181,13 +187,100 @@
 }
 
 @layer components {
-  /* Glass Card Effect */
+  /* Glass Card Effect — upgraded to borderless Apple Liquid Glass */
   .glass-card {
-    @apply relative overflow-hidden rounded-2xl border;
-    background: hsl(var(--glass-bg));
-    border-color: hsl(var(--glass-border));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    @apply relative overflow-hidden rounded-2xl;
+    border: 0 !important;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      rgba(220, 210, 255, 0.06) 100%
+    );
+    backdrop-filter: blur(14px) saturate(185%) brightness(1.08);
+    -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.08);
+    backdrop-filter: url(#liquid-glass-refract) blur(4.5px) saturate(185%) brightness(1.1);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
+      inset 1.5px 0 1px rgba(255, 255, 255, 0.15),
+      inset 0 -1.5px 2px rgba(186, 200, 255, 0.2),
+      inset -1px 0 1.5px rgba(255, 255, 255, 0.09),
+      0 18px 42px -14px rgba(0, 0, 0, 0.58);
+  }
+
+  /* Apple-style Borderless Liquid Glass (Clear Refractive Lens) */
+  .liquid-glass {
+    position: relative;
+    border: 0 !important;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      rgba(220, 210, 255, 0.06) 100%
+    );
+    backdrop-filter: blur(14px) saturate(185%) brightness(1.08);
+    -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.08);
+    backdrop-filter: url(#liquid-glass-refract) blur(4.5px) saturate(185%) brightness(1.1);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+      inset 1.5px 0 1px rgba(255, 255, 255, 0.16),
+      inset 0 -1.5px 2px rgba(186, 200, 255, 0.22),
+      inset -1px 0 1.5px rgba(255, 255, 255, 0.1),
+      0 18px 42px -14px rgba(0, 0, 0, 0.58);
+  }
+
+  .liquid-glass-active {
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(165, 205, 255, 0.12) 48%,
+      rgba(196, 181, 253, 0.16) 100%
+    );
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62),
+      inset 1.5px 0 1.5px rgba(255, 255, 255, 0.28),
+      inset 0 -1.5px 2.5px rgba(165, 205, 255, 0.36),
+      0 0 28px -8px rgba(165, 205, 255, 0.42),
+      0 18px 42px -14px rgba(0, 0, 0, 0.62);
+  }
+
+  .liquid-pill {
+    position: relative;
+    border: 0 !important;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(210, 200, 255, 0.08) 100%
+    );
+    backdrop-filter: blur(12px) saturate(180%) brightness(1.08);
+    -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.08);
+    backdrop-filter: url(#liquid-glass-pill) blur(3.5px) saturate(180%) brightness(1.1);
+    box-shadow:
+      inset 0 1.25px 0.8px rgba(255, 255, 255, 0.45),
+      inset 1px 0 0.8px rgba(255, 255, 255, 0.16),
+      inset 0 -1.25px 1.5px rgba(186, 200, 255, 0.22),
+      0 10px 26px -10px rgba(0, 0, 0, 0.52);
+  }
+
+  .liquid-glass-cta {
+    position: relative;
+    border: 0 !important;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(165, 205, 255, 0.2) 50%,
+      rgba(196, 181, 253, 0.24) 100%
+    );
+    backdrop-filter: blur(14px) saturate(190%) brightness(1.15);
+    -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.15);
+    backdrop-filter: url(#liquid-glass-pill) blur(4px) saturate(195%) brightness(1.15);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+      inset 1px 0 1px rgba(255, 255, 255, 0.28),
+      inset 0 -1.5px 2px rgba(196, 181, 253, 0.34),
+      0 16px 40px -10px rgba(0, 0, 0, 0.68),
+      0 0 32px -8px rgba(196, 181, 253, 0.38);
   }
 
   /* 3D Card with Tilt */

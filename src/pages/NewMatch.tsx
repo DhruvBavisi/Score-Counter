@@ -7,6 +7,7 @@ import { useGame, Player } from '@/contexts/GameContext';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import { Numpad } from '@/components/Numpad';
 import { Confetti } from '@/components/Confetti';
+import { FallingCardsBackground } from '@/components/FallingCardsBackground';
 import { toast } from 'sonner';
 import { Sheet, SheetContent, SheetClose, SheetTitle } from '@/components/ui/sheet';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
@@ -419,13 +420,13 @@ export default function NewMatch() {
                   .map((p) => p.id);
                 setTempSelected(selectedOrder);
               }}
-              className="p-4 rounded-2xl border-2 transition-all bg-secondary text-foreground hover:bg-secondary/80 flex items-center justify-between"
+              className="p-4 rounded-2xl liquid-glass text-foreground hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-between"
             >
               <span className="text-sm font-semibold">{groupName}</span>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">{groupPlayers.length}</span>
                 {selectedPlayers.some((p) => groupPlayers.some((gp) => gp.id === p.id)) && (
-                  <span className="text-xs px-2 py-0.5 rounded-md bg-primary/15 text-primary font-semibold">
+                  <span className="text-xs px-2 py-0.5 rounded-full liquid-pill text-white font-semibold">
                     {
                       selectedPlayers.filter((p) => groupPlayers.some((gp) => gp.id === p.id)).length
                     }
@@ -1272,15 +1273,16 @@ export default function NewMatch() {
   if (!gameStarted) {
     return (
       <div
-        className="min-h-screen bg-background safe-top safe-bottom"
+        className="relative min-h-screen safe-top safe-bottom overflow-x-clip"
         style={isEditing ? { overscrollBehavior: 'none', overscrollBehaviorX: 'none' } : {}}
       >
-        {/* Header */}
-        <header className="px-8 py-5 flex items-center gap-4 border-b border-border">
+        <FallingCardsBackground />
+        {/* Header — no background card behind New Match label */}
+        <header className="relative z-20 px-8 py-5 flex items-center gap-4">
           {!isEditing && (
             <button
               onClick={() => navigate('/')}
-              className="p-2 -ml-2 rounded-xl hover:bg-secondary transition-colors"
+              className="p-2 -ml-2 rounded-full liquid-pill transition-transform active:scale-95"
             >
               <ArrowLeft className="w-6 h-6 text-foreground" />
             </button>
@@ -1290,7 +1292,7 @@ export default function NewMatch() {
           </h1>
         </header>
 
-        <main className="p-6 pb-32 page-enter space-y-8">
+        <main className="relative z-10 p-6 pb-32 page-enter space-y-8">
           {/* Predefined Games */}
           <section>
             <h2 className="text-sm font-semibold text-muted-foreground mb-3">Games</h2>
@@ -1301,7 +1303,7 @@ export default function NewMatch() {
                   setMatchName('Badam Satti');
                   toast.success('Badam Satti selected (lowest wins)');
                 }}
-                className="p-4 rounded-2xl border-2 transition-all border-primary/40 bg-primary/10 hover:bg-primary/15"
+                className={`p-4 rounded-2xl liquid-glass transition-all active:scale-[0.98] ${matchName === 'Badam Satti' ? 'liquid-glass-active' : 'hover:brightness-110'}`}
               >
                 <div className="text-left">
                   <p className="text-sm font-semibold text-foreground">Badam Satti</p>
@@ -1315,9 +1317,9 @@ export default function NewMatch() {
                   setGameType('judgement');
                   toast.success('Judgement selected');
                 }}
-                className={`p-4 rounded-2xl border-2 transition-all ${matchName === 'Judgement'
-                  ? 'border-primary bg-primary/10'
-                  : 'border-primary/40 bg-primary/10 hover:bg-primary/15'
+                className={`p-4 rounded-2xl liquid-glass transition-all active:scale-[0.98] ${matchName === 'Judgement'
+                  ? 'liquid-glass-active'
+                  : 'hover:brightness-110'
                   }`}
               >
                 <div className="text-left">
@@ -1336,7 +1338,7 @@ export default function NewMatch() {
                   transition={{ duration: 0.3 }}
                   className="overflow-hidden"
                 >
-                  <div className="space-y-4 mt-4 p-4 rounded-xl bg-secondary/50 border border-border">
+                  <div className="space-y-4 mt-4 p-4 rounded-2xl liquid-glass">
                     <div>
                       <h3 className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Scoring System</h3>
                       <div className="grid grid-cols-2 gap-3">
@@ -1344,7 +1346,7 @@ export default function NewMatch() {
                           <div key={s} className="flex flex-col gap-1.5">
                             <button
                               onClick={() => setScoringSystem(s as any)}
-                              className={`p-3 rounded-xl border-2 text-sm font-semibold capitalize transition-all ${scoringSystem === s ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/30'
+                              className={`p-3 rounded-xl liquid-pill text-sm font-semibold capitalize transition-all active:scale-95 ${scoringSystem === s ? 'liquid-glass-active text-white' : 'text-muted-foreground hover:text-white'
                                 }`}
                             >
                               {s === 'dynamic' ? 'Dynamic' : s}
@@ -1390,7 +1392,7 @@ export default function NewMatch() {
                                   setCurrentCell({ row: 0, col: i, type: 'customPoint' });
                                   setNumpadValue(customPoints[i] === 0 && i === 0 ? '0' : (customPoints[i] || '').toString());
                                 }}
-                                className={`w-full py-2 rounded-lg bg-background border border-border text-center text-sm focus:border-primary outline-none ${currentCell?.type === 'customPoint' && currentCell?.col === i ? 'ring-2 ring-primary border-primary' : ''}`}
+                                className={`w-full py-2 rounded-xl liquid-pill text-center text-sm outline-none transition-all ${currentCell?.type === 'customPoint' && currentCell?.col === i ? 'liquid-glass-active text-white' : ''}`}
                               >
                                 {currentCell?.type === 'customPoint' && currentCell?.col === i
                                   ? (numpadValue === '' ? (customPoints[i] === null ? '-' : customPoints[i]) : numpadValue)
@@ -1414,7 +1416,7 @@ export default function NewMatch() {
               value={matchName}
               onChange={(e) => setMatchName(toTitleCase(e.target.value))}
               placeholder="Enter match name..."
-              className="w-full px-4 py-3 rounded-xl bg-secondary text-foreground placeholder:text-muted-foreground border border-border focus:border-primary focus:outline-none transition-colors"
+              className="w-full px-4 py-3 rounded-2xl liquid-pill text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-0 transition-all"
             />
           </section>
           {/* Winner Rule */}
@@ -1423,22 +1425,22 @@ export default function NewMatch() {
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => setWinnerRule('highest')}
-                className={`p-4 rounded-2xl border-2 transition-all ${winnerRule === 'highest'
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border hover:border-primary/50'
+                className={`p-4 rounded-2xl liquid-glass transition-all active:scale-[0.98] ${winnerRule === 'highest'
+                  ? 'liquid-glass-active'
+                  : 'hover:brightness-110'
                   }`}
               >
-                <Trophy className={`w-8 h-8 mx-auto mb-2 ${winnerRule === 'highest' ? 'text-primary' : 'text-muted-foreground'}`} />
+                <Trophy className={`w-8 h-8 mx-auto mb-2 ${winnerRule === 'highest' ? 'text-white' : 'text-muted-foreground'}`} />
                 <p className="text-sm font-semibold text-foreground">Highest Wins</p>
               </button>
               <button
                 onClick={() => setWinnerRule('lowest')}
-                className={`p-4 rounded-2xl border-2 transition-all ${winnerRule === 'lowest'
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border hover:border-primary/50'
+                className={`p-4 rounded-2xl liquid-glass transition-all active:scale-[0.98] ${winnerRule === 'lowest'
+                  ? 'liquid-glass-active'
+                  : 'hover:brightness-110'
                   }`}
               >
-                <TrendingDown className={`w-8 h-8 mx-auto mb-2 ${winnerRule === 'lowest' ? 'text-primary' : 'text-muted-foreground'}`} />
+                <TrendingDown className={`w-8 h-8 mx-auto mb-2 ${winnerRule === 'lowest' ? 'text-white' : 'text-muted-foreground'}`} />
                 <p className="text-sm font-semibold text-foreground">Lowest Wins</p>
               </button>
             </div>
@@ -1450,16 +1452,16 @@ export default function NewMatch() {
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setNumRounds(Math.max(1, numRounds - 1))}
-                className="w-12 h-12 rounded-xl bg-primary/10 text-primary font-bold text-xl border border-primary/30 hover:bg-primary/15 transition-colors"
+                className="w-12 h-12 rounded-full liquid-pill text-white font-bold text-xl hover:brightness-110 active:scale-95 transition-all"
               >
                 -
               </button>
-              <div className="flex-1 text-center">
+              <div className="flex-1 text-center py-2 rounded-full liquid-glass">
                 <span className="font-display text-4xl font-bold text-foreground">{numRounds}</span>
               </div>
               <button
                 onClick={() => setNumRounds(Math.min(20, numRounds + 1))}
-                className="w-12 h-12 rounded-xl bg-primary/10 text-primary font-bold text-xl border border-primary/30 hover:bg-primary/15 transition-colors"
+                className="w-12 h-12 rounded-full liquid-pill text-white font-bold text-xl hover:brightness-110 active:scale-95 transition-all"
               >
                 +
               </button>
@@ -1488,13 +1490,11 @@ export default function NewMatch() {
                     onBlur={() => setIsNewPlayerNameFocused(false)}
                     placeholder="Enter player name"
                     className="
-          w-full px-5 py-3 rounded-2xl
-          bg-secondary text-foreground
+          w-full px-5 py-3 rounded-full
+          liquid-pill text-foreground
           placeholder:text-muted-foreground
-          border border-border
-          focus:border-primary focus:ring-2 focus:ring-primary/30
           outline-none transition-all
-          font-display text-base shadow-sm
+          font-display text-base
         "
                   />
                 </div>
@@ -1502,10 +1502,9 @@ export default function NewMatch() {
                 <button
                   onClick={handleAddNewPlayer}
                   className="
-      w-11 h-11 rounded-xl
+      w-11 h-11 rounded-full
       flex items-center justify-center
-      bg-gradient-primary text-primary-foreground
-      shadow-glow
+      liquid-glass-cta text-white
       hover:scale-105 active:scale-95
       transition-transform
     "
@@ -1543,13 +1542,11 @@ export default function NewMatch() {
                   onClick={() => setShowGroups(true)}
                   placeholder="Select or create a group"
                   className="
-          w-full px-5 py-3 pr-12 rounded-2xl mb-3
-          bg-secondary text-foreground 
+          w-full px-5 py-3 pr-12 rounded-full mb-3
+          liquid-pill text-foreground 
           placeholder:text-muted-foreground 
-          border border-border 
-          focus:border-primary focus:ring-2 focus:ring-primary/30 
           outline-none transition-all 
-          font-display text-base shadow-sm
+          font-display text-base
           appearance-none 
           [&::-webkit-calendar-picker-indicator]:hidden
           [&::-webkit-list-button]:hidden
@@ -1560,7 +1557,7 @@ export default function NewMatch() {
               </div>
 
               {showGroups && (
-                <div className="absolute z-50 mt-[-8px] w-72 rounded-2xl border border-border bg-background shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
+                <div className="absolute z-50 mt-[-8px] w-72 rounded-2xl liquid-glass overflow-hidden animate-in fade-in zoom-in duration-200">
                   <div className="max-h-56 overflow-y-auto">
                     {uniqueGroups
                       .filter(group => group.toLowerCase().includes(newPlayerGroup.toLowerCase()))
@@ -1611,11 +1608,11 @@ export default function NewMatch() {
         </main>
 
         {/* Start Button */}
-        <div className="fixed bottom-0 left-0 right-0 p-6 pb-4 bg-gradient-to-t from-background to-transparent">
+        <div className="fixed bottom-0 left-0 right-0 z-20 p-6 pb-4 bg-gradient-to-t from-[#020105]/85 via-[#020105]/30 to-transparent pointer-events-none">
           <button
             onClick={startGame}
             disabled={selectedPlayers.length < 2}
-            className="w-full py-4 rounded-2xl bg-gradient-primary text-primary-foreground font-display font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-glow"
+            className="pointer-events-auto w-full py-4 rounded-full liquid-glass-cta text-white font-display font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.98] transition-all"
           >
             <Play className="w-5 h-5" />
             {isEditing ? 'Resume Game' : 'Start Game'}
@@ -1640,13 +1637,14 @@ export default function NewMatch() {
   // Scoreboard View
   return (
     <div
-      className="min-h-screen bg-background safe-top safe-bottom flex flex-col"
+      className="relative min-h-screen safe-top safe-bottom flex flex-col overflow-x-clip"
       style={{ overscrollBehavior: 'none', overscrollBehaviorX: 'none' }}
     >
+      <FallingCardsBackground />
       {gameFinished && <Confetti />}
 
       {/* Header */}
-      <header className="p-4 flex items-center justify-between border-b border-border">
+      <header className="relative z-20 p-4 flex items-center justify-between border-b border-white/10 bg-[#060312]/60 backdrop-blur-xl">
         <div className="flex items-center gap-4">
           <h1 className="font-display text-lg font-bold text-foreground pl-2">
             {matchName || 'Match Score'}
@@ -1859,9 +1857,9 @@ export default function NewMatch() {
         </AlertDialogContent>
       </AlertDialog>
 
-      <main className="flex-1 p-6 page-enter space-y-6 pb-6">
+      <main className="relative z-10 flex-1 p-6 page-enter space-y-6 pb-6">
         {/* Score Table */}
-        <div className="overflow-auto -mx-6 px-0 pb-0 mobile-hide-scrollbar relative max-h-[70vh] bg-background"
+        <div className="overflow-auto -mx-6 px-0 pb-0 mobile-hide-scrollbar relative max-h-[70vh] bg-[#060312]/80 backdrop-blur-md border-y border-white/10"
           ref={scrollRef}
           style={{ scrollBehavior: 'smooth' }}>
           <table className="w-full border-separate min-w-max no-border-spacing">

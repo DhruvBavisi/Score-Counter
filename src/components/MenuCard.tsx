@@ -10,18 +10,18 @@ interface MenuCardProps {
 }
 
 const colorClasses = {
-  primary: 'from-emerald-500/25 via-emerald-400/10 to-teal-500/10 border-emerald-400/35',
-  accent: 'from-amber-500/25 via-amber-400/10 to-yellow-500/10 border-amber-400/35',
-  success: 'from-teal-500/25 via-cyan-400/10 to-emerald-400/10 border-teal-400/35',
-  secondary: 'from-emerald-950/60 via-zinc-900/50 to-zinc-800/30 border-emerald-800/40',
-  dark: 'from-zinc-800/50 via-zinc-700/40 to-zinc-600/30 border-zinc-600/70',
+  primary: 'from-sky-400/20 via-blue-500/10 to-indigo-950/30 border-sky-200/25',
+  accent: 'from-amber-200/18 via-amber-400/8 to-slate-950/35 border-amber-200/25',
+  success: 'from-indigo-300/18 via-blue-600/10 to-slate-950/35 border-indigo-200/25',
+  secondary: 'from-slate-300/12 via-slate-800/35 to-slate-950/45 border-white/15',
+  dark: 'from-slate-800/55 via-slate-900/45 to-slate-950/50 border-white/15',
 };
 
 const iconColorClasses = {
-  primary: 'text-emerald-400',
-  accent: 'text-amber-400',
-  success: 'text-teal-400',
-  secondary: 'text-emerald-200/80',
+  primary: 'text-sky-200',
+  accent: 'text-amber-200',
+  success: 'text-indigo-200',
+  secondary: 'text-slate-200',
   dark: 'text-white',
 };
 

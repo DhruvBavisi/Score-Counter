@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Crown, ChevronDown, ChevronUp, Download, Trophy, TrendingDown, Trash2, Play, Clock } from 'lucide-react';
 import { useGame } from '@/contexts/GameContext';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
+import { FallingCardsBackground } from '@/components/FallingCardsBackground';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from 'date-fns';
@@ -124,12 +125,13 @@ export default function History() {
   };
 
   return (
-    <div className="min-h-screen bg-background safe-top safe-bottom">
+    <div className="relative min-h-screen safe-top safe-bottom overflow-x-clip">
+      <FallingCardsBackground />
       {/* Header */}
-      <header className="p-4 flex items-center gap-4 border-b border-border">
+      <header className="relative z-20 p-4 flex items-center gap-4">
         <button
           onClick={() => navigate('/')}
-          className="p-2 rounded-xl hover:bg-secondary transition-colors"
+          className="p-2 rounded-full liquid-pill transition-transform active:scale-95"
         >
           <ArrowLeft className="w-6 h-6 text-foreground" />
         </button>
@@ -140,7 +142,7 @@ export default function History() {
       </header>
 
       {/* Content */}
-      <main className="p-6 page-enter">
+      <main className="relative z-10 p-6 page-enter">
         <AnimatePresence>
           {hasDraft && draftInfo && (
             <motion.div

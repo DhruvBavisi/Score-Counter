@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Trash2, AlertTriangle, Download, Smartphone } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { useGame } from '@/contexts/GameContext';
+import { FallingCardsBackground } from '@/components/FallingCardsBackground';
 import { toast } from 'sonner';
 
 const APK_DOWNLOAD_URL =
@@ -22,12 +23,13 @@ export default function Settings() {
   };
 
   return (
-    <div className="min-h-screen bg-background safe-top safe-bottom">
+    <div className="relative min-h-screen safe-top safe-bottom overflow-x-clip">
+      <FallingCardsBackground />
       {/* Header */}
-      <header className="p-4 flex items-center gap-4 border-b border-border">
+      <header className="relative z-20 p-4 flex items-center gap-4">
         <button
           onClick={() => navigate('/')}
-          className="p-2 rounded-xl hover:bg-secondary transition-colors"
+          className="p-2 rounded-full liquid-pill transition-transform active:scale-95"
         >
           <ArrowLeft className="w-6 h-6 text-foreground" />
         </button>
@@ -38,7 +40,7 @@ export default function Settings() {
       </header>
 
       {/* Content */}
-      <main className="p-6 page-enter">
+      <main className="relative z-10 p-6 page-enter">
         <div className="space-y-6">
           {/* Theme removed */}
 

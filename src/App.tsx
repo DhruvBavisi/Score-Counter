@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { GameProvider } from "@/contexts/GameContext";
+import { LiquidGlassDefs } from "@/components/LiquidGlassDefs";
 import Home from "./pages/Home";
 import NewMatch from "./pages/NewMatch";
 import Players from "./pages/Players";
@@ -18,6 +19,7 @@ const App = () => (
     <ThemeProvider>
       <GameProvider>
         <TooltipProvider>
+          <LiquidGlassDefs />
           <Toaster position="top-center" duration={1200} />
           <BrowserRouter>
             <Routes>

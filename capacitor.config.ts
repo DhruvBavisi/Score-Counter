@@ -4,9 +4,9 @@ const config: CapacitorConfig = {
   appId: 'com.dhruvbavisi.gametracker',
   appName: 'GameTracker',
   webDir: 'dist',
-  backgroundColor: '#08110E',
+  backgroundColor: '#040814',
   android: {
-    backgroundColor: '#08110E',
+    backgroundColor: '#040814',
     allowMixedContent: false,
   },
 };
