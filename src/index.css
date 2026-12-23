@@ -15,7 +15,7 @@
 
 
 /* Game Score Tracker Design System */
-/* Elegant Zinc & Violet Theme */
+/* Casino Emerald Theme */
 
 @layer utilities {
   @media (max-width: 640px) {
@@ -31,60 +31,60 @@
 
 @layer base {
   :root {
-    /* Elegant Zinc & Violet Theme - Light Mode Refined */
-    --background: 240 20% 99%; /* Very subtle tint, almost white */
-    --foreground: 240 10% 3.9%;
+    /* Casino Emerald Theme - Light Mode */
+    --background: 155 25% 97%;
+    --foreground: 160 36% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 160 36% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 160 36% 7%;
 
-    --primary: 262 83% 58%; /* Violet 600 */
+    --primary: 160 84% 39%; /* Emerald 500 */
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 262 83% 68%;
+    --primary-glow: 158 64% 52%; /* Emerald 400 */
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 156 20% 92%;
+    --secondary-foreground: 160 30% 12%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 156 20% 92%;
+    --muted-foreground: 160 12% 40%;
 
-    --accent: 262 83% 96%;
-    --accent-foreground: 262 83% 58%;
+    --accent: 38 92% 94%;
+    --accent-foreground: 32 95% 38%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --success: 142 71% 45%;
+    --success: 158 64% 42%;
     --success-foreground: 0 0% 100%;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 262 83% 58%;
+    --border: 156 18% 85%;
+    --input: 156 18% 85%;
+    --ring: 160 84% 39%;
 
     --radius: 1rem;
 
     /* Gaming-specific tokens */
-    --glass-bg: 0 0% 100% / 0.9; /* More opaque for better contrast */
-    --glass-border: 240 5.9% 90% / 0.8;
-    --glow-primary: 262 83% 68%;
-    --glow-accent: 262 83% 75%;
-    --glow-winner: 45 100% 55%;
+    --glass-bg: 0 0% 100% / 0.9;
+    --glass-border: 156 18% 85% / 0.8;
+    --glow-primary: 158 64% 52%;
+    --glow-accent: 38 92% 50%;
+    --glow-winner: 38 92% 50%;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(280 75% 60%));
-    --gradient-accent: linear-gradient(135deg, hsl(45 95% 55%), hsl(35 100% 50%));
-    --gradient-card: linear-gradient(145deg, #ffffff, #f4f4f5); /* Cleaner white gradient */
-    --gradient-dark-card: linear-gradient(145deg, hsl(240 10% 10% / 0.9), hsl(240 10% 6% / 0.6));
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 39%), hsl(168 76% 42%));
+    --gradient-accent: linear-gradient(135deg, hsl(43 96% 56%), hsl(32 95% 48%));
+    --gradient-card: linear-gradient(145deg, #ffffff, #eef5f2);
+    --gradient-dark-card: linear-gradient(145deg, hsl(159 30% 11% / 0.95), hsl(160 36% 6% / 0.8));
 
     /* Shadows */
-    --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.08);
-    --shadow-lg: 0 16px 48px -12px rgba(0, 0, 0, 0.12);
-    --shadow-glow: 0 0 30px -5px rgba(139, 92, 246, 0.3);
-    --shadow-winner: 0 0 40px -5px rgba(255, 193, 7, 0.4);
+    --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 16px 48px -12px rgba(0, 0, 0, 0.14);
+    --shadow-glow: 0 0 30px -5px rgba(16, 185, 129, 0.35);
+    --shadow-winner: 0 0 40px -5px rgba(245, 158, 11, 0.45);
 
 
     /* Typography */
@@ -109,55 +109,55 @@
   }
 
   .dark {
-    --background: 240 10% 3.9%; /* Zinc 950 */
-    --foreground: 0 0% 98%;
+    --background: 160 36% 5%; /* #08110E Deep Forest */
+    --foreground: 150 20% 96%;
 
-    --card: 240 10% 6%; /* Zinc 900 */
-    --card-foreground: 0 0% 98%;
+    --card: 159 30% 9%; /* #101E19 Felt Surface */
+    --card-foreground: 150 20% 96%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 159 30% 8%;
+    --popover-foreground: 150 20% 96%;
 
-    --primary: 263 70% 50%; /* Violet 500 */
-    --primary-foreground: 0 0% 98%;
-    --primary-glow: 263 70% 60%;
+    --primary: 160 84% 39%; /* #10B981 Emerald 500 */
+    --primary-foreground: 160 36% 5%;
+    --primary-glow: 158 64% 52%; /* #34D399 Emerald 400 */
 
-    --secondary: 240 3.7% 15.9%; /* Zinc 800 */
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 159 26% 14%; /* Elevated Felt */
+    --secondary-foreground: 150 20% 96%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 159 24% 14%;
+    --muted-foreground: 156 14% 62%;
 
-    --accent: 263 70% 20%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 38 92% 50%; /* #F59E0B Amber Gold */
+    --accent-foreground: 160 36% 5%;
 
-    --destructive: 0 62% 30%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
+    --success: 158 64% 45%;
+    --success-foreground: 160 36% 5%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 263 70% 50%;
+    --border: 159 25% 18%;
+    --input: 159 25% 18%;
+    --ring: 160 84% 39%;
 
-    --glass-bg: 240 10% 10% / 0.6;
-    --glass-border: 240 10% 20% / 0.4;
-    --glow-primary: 263 70% 55%;
+    --glass-bg: 159 30% 9% / 0.78;
+    --glass-border: 159 28% 22% / 0.55;
+    --glow-primary: 160 84% 39%;
 
-    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 16px 48px -12px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 40px -5px hsl(var(--glow-primary) / 0.4);
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.35);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.45);
+    --shadow-lg: 0 16px 48px -12px hsl(0 0% 0% / 0.55);
+    --shadow-glow: 0 0 40px -5px hsl(var(--glow-primary) / 0.38);
 
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 159 30% 7%;
+    --sidebar-foreground: 150 20% 92%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 160 36% 5%;
+    --sidebar-accent: 159 26% 14%;
+    --sidebar-accent-foreground: 150 20% 96%;
+    --sidebar-border: 159 25% 18%;
+    --sidebar-ring: 160 84% 39%;
   }
 }
 

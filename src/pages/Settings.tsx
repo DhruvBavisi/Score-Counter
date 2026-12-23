@@ -1,8 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Trash2, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Trash2, AlertTriangle, Download, Smartphone } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { useGame } from '@/contexts/GameContext';
 import { toast } from 'sonner';
+
+const APK_DOWNLOAD_URL =
+  'https://github.com/DhruvBavisi/Score_Counter/releases/latest/download/GameTracker.apk';
+const RELEASES_URL =
+  'https://github.com/DhruvBavisi/Score_Counter/releases/latest';
 
 export default function Settings() {
   const navigate = useNavigate();
@@ -50,6 +56,50 @@ export default function Settings() {
               </div>
             </div>
           </div>
+
+          {/* Android App Download (Web only) */}
+          {!Capacitor.isNativePlatform() && (
+            <div className="glass-card p-4 border-primary/30">
+              <div className="flex items-start gap-3 mb-4">
+                <div className="w-11 h-11 rounded-xl overflow-hidden border border-primary/30 shrink-0">
+                  <img
+                    src="/icon-192.png"
+                    alt="GameTracker icon"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-foreground flex items-center gap-2">
+                    <Smartphone className="w-4 h-4 text-primary" />
+                    Android App
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Download the latest APK built via GitHub Actions and install it directly on your Android phone.
+                  </p>
+                </div>
+              </div>
+              <a
+                href={APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 rounded-xl bg-gradient-primary text-primary-foreground font-semibold flex items-center justify-center gap-2 shadow-glow hover:opacity-95 active:scale-[0.98] transition-all"
+              >
+                <Download className="w-5 h-5" />
+                Download APK
+              </a>
+              <p className="text-[11px] text-muted-foreground text-center mt-2">
+                Allow &ldquo;Install unknown apps&rdquo; if prompted.{' '}
+                <a
+                  href={RELEASES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-2"
+                >
+                  Release notes
+                </a>
+              </p>
+            </div>
+          )}
 
           {/* Danger Zone */}
           <div className="glass-card p-4 border-destructive/30">

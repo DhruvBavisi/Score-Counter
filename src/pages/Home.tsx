@@ -1,6 +1,10 @@
 import { useNavigate } from 'react-router-dom';
-import { Gamepad2, Users, Clock, Settings } from 'lucide-react';
+import { Gamepad2, Users, Clock, Settings, Download } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { MenuCard } from '@/components/MenuCard';
+
+const APK_DOWNLOAD_URL =
+  'https://github.com/DhruvBavisi/Score_Counter/releases/latest/download/GameTracker.apk';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -15,14 +19,29 @@ export default function Home() {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Score like a pro</p>
         </div>
+        {!Capacitor.isNativePlatform() && (
+          <a
+            href={APK_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/15 border border-primary/30 text-primary text-xs font-semibold hover:bg-primary/25 active:scale-95 transition-all"
+          >
+            <Download className="w-4 h-4" />
+            <span>Get APK</span>
+          </a>
+        )}
       </header>
 
       {/* Main Content */}
       <main className="px-6 pb-8">
         {/* Hero Section */}
         <div className="mb-8 text-center py-8">
-          <div className="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-primary flex items-center justify-center shadow-glow float-animation">
-            <Gamepad2 className="w-12 h-12 text-primary-foreground" />
+          <div className="w-24 h-24 mx-auto mb-4 rounded-3xl overflow-hidden shadow-glow float-animation border border-primary/30">
+            <img
+              src="/icon-192.png"
+              alt="GameTracker"
+              className="w-full h-full object-cover"
+            />
           </div>
           <h2 className="font-display text-xl font-semibold text-foreground mb-2">
             Game Hub
