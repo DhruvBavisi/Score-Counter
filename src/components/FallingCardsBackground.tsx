@@ -1,5 +1,4 @@
-import { memo } from 'react';
-import { motion } from 'motion/react';
+import { memo, type CSSProperties } from 'react';
 
 type Suit = '♠' | '♥' | '♦' | '♣';
 
@@ -139,7 +138,14 @@ export const FallingCardsBackground = memo(function FallingCardsBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 overflow-hidden z-0 bg-[#020106]"
+      style={{
+        top: 'calc(env(safe-area-inset-top, 0px) * -1)',
+        bottom: 'calc(env(safe-area-inset-bottom, 0px) * -1)',
+        left: 'calc(env(safe-area-inset-left, 0px) * -1)',
+        right: 'calc(env(safe-area-inset-right, 0px) * -1)',
+        minHeight: '100lvh',
+      }}
+      className="pointer-events-none fixed overflow-hidden z-0 bg-[#020105]"
     >
       {/* 1. Reference-accurate deep royal violet-indigo radial base */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_72%_at_50%_0%,#3b2478_0%,#1c113d_36%,#0a0618_68%,#020105_100%)]" />
@@ -194,53 +200,41 @@ export const FallingCardsBackground = memo(function FallingCardsBackground() {
       <div className="absolute -top-[6%] left-[50%] -translate-x-1/2 w-[14vw] max-w-[120px] h-[98vh] origin-top bg-gradient-to-b from-white/[0.26] via-violet-200/[0.07] to-transparent blur-[24px]" />
       <div className="absolute -top-[6%] left-[53%] -translate-x-1/2 w-[16vw] max-w-[140px] h-[95vh] rotate-[24deg] origin-top bg-gradient-to-b from-white/[0.22] via-violet-200/[0.06] to-transparent blur-[28px]" />
 
-      {/* 4. Tumbling 3D White Playing Cards across 3 Depth Planes */}
+      {/* 4. Tumbling 3D White Playing Cards across 3 Depth Planes (CSS GPU keyframes — always live!) */}
       <div
         className="absolute inset-0"
         style={{ perspective: 1000, transformStyle: 'preserve-3d' }}
       >
-        {FALLING_CARDS.map((card) => (
-          <motion.div
-            key={card.id}
-            initial={{
-              y: '-24vh',
-              x: 0,
-              rotateZ: card.rotStart,
-              rotateY: 0,
-              rotateX: 0,
-              opacity: 0,
-            }}
-            animate={{
-              y: '118vh',
-              x: [0, card.driftX, -card.driftX * 0.4, 0],
-              rotateZ: [card.rotStart, card.rotEnd],
-              rotateY: [0, card.rotYEnd],
-              rotateX: [0, card.rotXEnd, -card.rotXEnd * 0.55],
-              opacity: [0, card.opacity, card.opacity, 0],
-            }}
-            transition={{
-              duration: card.duration,
-              delay: card.delay,
-              repeat: Infinity,
-              ease: 'linear',
-              times: [0, 0.08, 0.88, 1],
-            }}
-            style={{
-              left: card.left,
-              scale: card.scale,
-              zIndex: card.zIndex,
-              transformStyle: 'preserve-3d',
-              willChange: 'transform, opacity',
-            }}
-            className={`absolute top-0 ${card.blurClass}`}
-          >
-            <MiniPlayingCard
-              rank={card.rank}
-              suit={card.suit}
-              pipCount={card.pipCount}
-            />
-          </motion.div>
-        ))}
+        {FALLING_CARDS.map((card) => {
+          const cardVars = {
+            left: card.left,
+            zIndex: card.zIndex,
+            transformStyle: 'preserve-3d',
+            '--card-scale': card.scale,
+            '--card-opacity': card.opacity,
+            '--drift-x': `${card.driftX}px`,
+            '--rot-start': `${card.rotStart}deg`,
+            '--rot-end': `${card.rotEnd}deg`,
+            '--rot-y': `${card.rotYEnd}deg`,
+            '--rot-x': `${card.rotXEnd}deg`,
+            '--fall-duration': `${card.duration}s`,
+            '--fall-delay': `${card.delay}s`,
+          } as CSSProperties;
+
+          return (
+            <div
+              key={card.id}
+              style={cardVars}
+              className={`absolute top-0 animate-card-fall ${card.blurClass}`}
+            >
+              <MiniPlayingCard
+                rank={card.rank}
+                suit={card.suit}
+                pipCount={card.pipCount}
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* 5. Deep Black Vignette along bottom & outer corners matching reference */}

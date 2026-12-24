@@ -1,8 +1,11 @@
 /**
- * Inline SVG optical refraction filters powering Apple-style borderless Liquid Glass.
- * Chromium/Android WebView applies these via `backdrop-filter: url(#liquid-glass-refract)`
- * so background cards and filigree physically bend along the edges of glass cards and pills.
- * Browsers without SVG backdrop-filter support gracefully fall back to blur + saturate.
+ * Mobile-reliable Apple Liquid Glass / Water-Drop Meniscus optical filters.
+ * Uses precomputed signed-distance-field (SDF) normal maps (/lens-map-card.png & /lens-map-pill.png):
+ *   - Neutral gray (128,128) center = zero distortion, crystal-clear text
+ *   - Curved perimeter & rounded corners = smooth spherical bend
+ * Single-pass <feDisplacementMap> is far more reliable on mobile Chromium & Android WebView
+ * than multi-pass feColorMatrix + feBlend pipelines.
+ * Browsers without SVG backdrop-filter support (e.g., iOS Safari) fall back to crisp blur + meniscus rim.
  */
 export function LiquidGlassDefs() {
   return (
@@ -19,61 +22,53 @@ export function LiquidGlassDefs() {
       }}
     >
       <defs>
-        {/* Card-scale liquid glass edge refraction */}
         <filter
           id="liquid-glass-refract"
-          x="-10%"
-          y="-10%"
-          width="120%"
-          height="120%"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
           colorInterpolationFilters="sRGB"
         >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.012 0.016"
-            numOctaves="2"
-            seed="7"
-            result="turbulence"
-          />
-          <feGaussianBlur
-            in="turbulence"
-            stdDeviation="2.5"
-            result="softMap"
+          <feImage
+            href="/lens-map-card.png"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="lensMap"
           />
           <feDisplacementMap
             in="SourceGraphic"
-            in2="softMap"
-            scale="22"
+            in2="lensMap"
+            scale="14"
             xChannelSelector="R"
             yChannelSelector="G"
           />
         </filter>
 
-        {/* Pill / button-scale tighter lens refraction */}
         <filter
           id="liquid-glass-pill"
-          x="-15%"
-          y="-15%"
-          width="130%"
-          height="130%"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
           colorInterpolationFilters="sRGB"
         >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.02 0.024"
-            numOctaves="2"
-            seed="11"
-            result="turbulence"
-          />
-          <feGaussianBlur
-            in="turbulence"
-            stdDeviation="1.8"
-            result="softMap"
+          <feImage
+            href="/lens-map-pill.png"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="pillMap"
           />
           <feDisplacementMap
             in="SourceGraphic"
-            in2="softMap"
-            scale="14"
+            in2="pillMap"
+            scale="10"
             xChannelSelector="R"
             yChannelSelector="G"
           />

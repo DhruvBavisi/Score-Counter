@@ -8,7 +8,6 @@ export interface DeckCardConfig {
   suit: '♠' | '♦' | '♣' | '♥';
   title: string;
   subtitle: string;
-  badge?: string;
   icon: LucideIcon;
   route: string;
   theme: 'sapphire' | 'champagne' | 'pearl' | 'midnight';
@@ -22,12 +21,16 @@ interface DeckCard3DProps {
   onSelect: (route: string) => void;
 }
 
-// Target 2x2 luxury fan slots (x in %, y in px) dead-center around the viewport origin
+// Descending 2x2 layout with diagonal color balance:
+//   [0] Top-Left:     A♠ New Match  (BLACK)
+//   [1] Top-Right:    K♥ Players    (RED)
+//   [2] Bottom-Left:  Q♦ History    (RED)
+//   [3] Bottom-Right: J♣ Settings   (BLACK)
 const FINAL_SLOTS = [
-  { x: -56, y: -114, rot: -5 }, // Top-left (J♥)
-  { x: 56, y: -114, rot: 5 },   // Top-right (Q♣)
-  { x: -56, y: 114, rot: 4 },   // Bottom-left (K♦)
-  { x: 56, y: 114, rot: -4 },   // Bottom-right (A♠)
+  { x: -56, y: -114, rot: -4.5 }, // A♠ Top-left (Black)
+  { x: 56, y: -114, rot: 4.5 },   // K♥ Top-right (Red)
+  { x: -56, y: 114, rot: 3.5 },   // Q♦ Bottom-left (Red)
+  { x: 56, y: 114, rot: -3.5 },   // J♣ Bottom-right (Black)
 ];
 
 export function DeckCard3D({
@@ -42,56 +45,70 @@ export function DeckCard3D({
   const slot = FINAL_SLOTS[index] ?? { x: 0, y: 0, rot: 0 };
   const isRed = card.suit === '♥' || card.suit === '♦';
   const inkClass = isRed ? 'text-[#c21a33]' : 'text-[#11131a]';
-  const badgeClass = isRed
-    ? 'bg-[#c21a33]/10 text-[#a3142a] border-[#c21a33]/25'
-    : 'bg-[#11131a]/10 text-[#11131a] border-[#11131a]/20';
 
-  // Staggered emergence from the opening tuck box (0.14 → 0.88)
-  const start = 0.14 + index * 0.055;
-  const peak = start + 0.28;
-  const end = Math.min(0.95, start + 0.56);
+  // Deal cards one by one from INSIDE the angled top tuck slot (zIndex starts BEHIND deck box z-25!)
+  const dealOrder = total - 1 - index; // J♣ (0) -> Q♦ (1) -> K♥ (2) -> A♠ (3)
+  const start = 0.08 + dealOrder * 0.07;
+  const clearMouth = start + 0.22; // Card clears top opening of the box — flips in front of receding box
+  const end = Math.min(0.96, start + 0.56);
 
-  const opacity = useTransform(progress, [start - 0.06, start + 0.08], [0, 1]);
+  // Hidden deep inside the box until it begins sliding upward past the top mouth
+  const opacity = useTransform(progress, [start - 0.01, start + 0.04], [0, 1]);
+
+  // Real physical occlusion: BEHIND deck box front face (z-25) while pulling out,
+  // then IN FRONT (z-35+) once clear of the top opening so it flies cleanly to its slot!
+  const zIndex = useTransform(progress, (v) => {
+    if (isHovered) return 60;
+    return v < clearMouth ? 14 + index : 35 + index;
+  });
+
   const pointerEvents = useTransform(progress, (v) =>
-    v > start + 0.02 ? 'auto' : 'none'
-  );
-  const scale = useTransform(
-    progress,
-    [start - 0.05, peak, end],
-    [0.62, 0.9, 1]
+    v > clearMouth - 0.04 ? 'auto' : 'none'
   );
 
-  // Rise out of the box, then glide gently down/outward like real falling cards
+  // Phase 1 (start -> clearMouth): slide straight up & right along the smaller angled box's ~14° mouth
+  // Phase 2 (clearMouth -> end): fan out & fly gracefully into the final 2x2 descending slot
   const x = useTransform(
     progress,
-    [start, peak, end],
-    ['0%', `${slot.x * 0.68}%`, `${slot.x}%`]
-  );
-  const y = useTransform(
-    progress,
-    [start, peak, end],
-    [10, -148 + index * 14, slot.y]
+    [start, clearMouth, end],
+    ['6%', '18%', `${slot.x}%`]
   );
 
-  const centerDir = index % 2 === 0 ? -1 : 1;
+  const y = useTransform(
+    progress,
+    [start, clearMouth, end],
+    [14, -172 + index * 8, slot.y]
+  );
+
+  const scale = useTransform(
+    progress,
+    [start, clearMouth, end],
+    [0.4, 0.76, 1]
+  );
+
+  const fanDir = index % 2 === 0 ? -1 : 1;
   const rotateZ = useTransform(
     progress,
-    [start, peak, end],
-    [0, centerDir * (14 - (total - index)), slot.rot]
+    [start, clearMouth, end],
+    [14, 10 + fanDir * 8, slot.rot]
   );
   const rotateY = useTransform(
     progress,
-    [start, peak, end],
-    [centerDir * 24, centerDir * -14, 0]
+    [start, clearMouth, end],
+    [16, fanDir * -18, 0]
   );
-  const rotateX = useTransform(progress, [start, peak, end], [32, 12, 0]);
+  const rotateX = useTransform(
+    progress,
+    [start, clearMouth, end],
+    [22, 12, 0]
+  );
 
   return (
-    <div
+    <motion.div
       className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      style={{ zIndex: isHovered ? 60 : index + 20, transformStyle: 'preserve-3d' }}
+      style={{ zIndex, transformStyle: 'preserve-3d' }}
     >
-      {/* Outer layer owns scroll-driven 3D MotionValues only */}
+      {/* Outer layer owns scroll-driven 3D dealing MotionValues only */}
       <motion.div
         style={{
           opacity,
@@ -115,12 +132,11 @@ export function DeckCard3D({
           onHoverEnd={() => setIsHovered(false)}
           onFocus={() => setIsHovered(true)}
           onBlur={() => setIsHovered(false)}
-          aria-label={`${card.title} — ${card.subtitle}`}
+          aria-label={`${card.rank}${card.suit} ${card.title} — ${card.subtitle}`}
           whileHover={{ y: -10, scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
           style={{
-            // Authentic white linen playing-card stock texture + subtle layered edge thickness
             backgroundImage: [
               'repeating-linear-gradient(0deg, rgba(17,24,39,0.022) 0px, rgba(17,24,39,0.022) 1px, transparent 1px, transparent 4px)',
               'repeating-linear-gradient(90deg, rgba(17,24,39,0.022) 0px, rgba(17,24,39,0.022) 1px, transparent 1px, transparent 4px)',
@@ -132,68 +148,61 @@ export function DeckCard3D({
           className={[
             'group relative',
             'w-[clamp(142px,40vw,184px)] h-[clamp(192px,52vw,246px)]',
-            'rounded-[16px] border border-[#dad6cc] p-3.5 sm:p-4 flex flex-col justify-between text-left',
+            'rounded-[16px] border border-[#dad6cc] p-3 sm:p-3.5 flex flex-col justify-between text-left',
             'cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
             'overflow-hidden',
           ].join(' ')}
         >
-      {/* Subtle diagonal gloss sheen across the linen stock */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/75 via-transparent to-black/[0.04]" />
+          {/* Subtle diagonal gloss sheen across the linen stock */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/75 via-transparent to-black/[0.04]" />
 
-      {/* Classic inner playing-card hairline border */}
-      <div
-        className={`pointer-events-none absolute inset-2.5 rounded-[10px] border ${
-          isRed ? 'border-[#c21a33]/22' : 'border-[#11131a]/16'
-        }`}
-      />
+          {/* Classic inner playing-card hairline border */}
+          <div
+            className={`pointer-events-none absolute inset-2.5 rounded-[10px] border ${
+              isRed ? 'border-[#c21a33]/25' : 'border-[#11131a]/18'
+            }`}
+          />
 
-      {/* Top corner rank & suit */}
-      <div className="relative flex items-start justify-between">
-        <div className={`leading-[0.95] text-center ${inkClass}`}>
-          <div className="font-serif text-lg sm:text-xl font-bold tracking-tight">
-            {card.rank}
+          {/* Top-left corner index: rank + suit */}
+          <div className="relative flex items-start justify-start">
+            <div className={`leading-[0.92] text-center ${inkClass}`}>
+              <div className="font-serif text-xl sm:text-2xl font-bold tracking-tight">
+                {card.rank}
+              </div>
+              <div className="text-base sm:text-lg mt-0.5">{card.suit}</div>
+            </div>
           </div>
-          <div className="text-sm sm:text-base mt-0.5">{card.suit}</div>
-        </div>
-        {card.badge && (
-          <span
-            className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-[0.14em] border ${badgeClass}`}
-          >
-            {card.badge}
-          </span>
-        )}
-      </div>
 
-      {/* Center crisp embossed emblem */}
-      <div className="relative flex flex-col items-center text-center my-auto px-1">
-        <div
-          className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110 ${
-            isRed
-              ? 'bg-[#c21a33]/[0.08] text-[#c21a33] ring-1 ring-[#c21a33]/25'
-              : 'bg-[#11131a]/[0.07] text-[#11131a] ring-1 ring-[#11131a]/20'
-          }`}
-        >
-          <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-        </div>
-        <h3 className={`font-display text-xs sm:text-sm font-bold tracking-wider leading-tight ${inkClass}`}>
-          {card.title}
-        </h3>
-        <p className="text-[10px] sm:text-[11px] text-slate-600 font-medium mt-0.5 leading-snug">
-          {card.subtitle}
-        </p>
-      </div>
-
-      {/* Bottom inverted rank & suit */}
-      <div className={`relative flex items-end justify-end leading-[0.95] rotate-180 ${inkClass}`}>
-        <div className="text-center">
-          <div className="font-serif text-lg sm:text-xl font-bold tracking-tight">
-            {card.rank}
+          {/* Center crisp embossed emblem & destination label */}
+          <div className="relative flex flex-col items-center text-center my-auto px-1">
+            <div
+              className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110 ${
+                isRed
+                  ? 'bg-[#c21a33]/[0.09] text-[#c21a33] ring-1 ring-[#c21a33]/25'
+                  : 'bg-[#11131a]/[0.08] text-[#11131a] ring-1 ring-[#11131a]/20'
+              }`}
+            >
+              <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <h3 className={`font-display text-xs sm:text-sm font-bold tracking-wider leading-tight ${inkClass}`}>
+              {card.title}
+            </h3>
+            <p className="text-[10px] sm:text-[11px] text-slate-600 font-medium mt-0.5 leading-snug">
+              {card.subtitle}
+            </p>
           </div>
-          <div className="text-sm sm:text-base mt-0.5">{card.suit}</div>
-        </div>
-      </div>
+
+          {/* Diagonally opposite bottom-right corner index (inverted 180° like a real playing card) */}
+          <div className={`relative flex items-end justify-end leading-[0.92] ${inkClass}`}>
+            <div className="text-center rotate-180">
+              <div className="font-serif text-xl sm:text-2xl font-bold tracking-tight">
+                {card.rank}
+              </div>
+              <div className="text-base sm:text-lg mt-0.5">{card.suit}</div>
+            </div>
+          </div>
         </motion.button>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
