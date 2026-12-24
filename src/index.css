@@ -286,15 +286,18 @@
   @supports (backdrop-filter: url("#liquid-glass-refract")) {
     .glass-card,
     .liquid-glass {
-      backdrop-filter: url(#liquid-glass-refract) blur(1.2px) saturate(105%) brightness(1.03);
+      -webkit-backdrop-filter: url(#liquid-glass-refract) blur(0.6px) saturate(104%) brightness(1.03);
+      backdrop-filter: url(#liquid-glass-refract) blur(0.6px) saturate(104%) brightness(1.03);
     }
 
     .liquid-pill {
-      backdrop-filter: url(#liquid-glass-pill) blur(0.8px) saturate(105%) brightness(1.03);
+      -webkit-backdrop-filter: url(#liquid-glass-pill) blur(0.4px) saturate(104%) brightness(1.03);
+      backdrop-filter: url(#liquid-glass-pill) blur(0.4px) saturate(104%) brightness(1.03);
     }
 
     .liquid-glass-cta {
-      backdrop-filter: url(#liquid-glass-pill) blur(1.2px) saturate(108%) brightness(1.06);
+      -webkit-backdrop-filter: url(#liquid-glass-pill) blur(0.8px) saturate(106%) brightness(1.06);
+      backdrop-filter: url(#liquid-glass-pill) blur(0.8px) saturate(106%) brightness(1.06);
     }
   }
 
